@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Save the total on the separate download-stats branch
+      - name: Save Windows and macOS counts on the download-stats branch
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -36,11 +36,16 @@ jobs:
                   if release["draft"] or not release["published_at"]:
                       continue
                   for file in release["assets"]:
-                      if file["state"] == "uploaded" and re.fullmatch(r"WebLab-.+-(Windows|Mac|macOS)\.zip", file["name"], re.I):
-                          counts[file["id"]] = file["download_count"]
-          if not counts or any(type(n) is not int or n < 0 for n in counts.values()):
+                      match = re.fullmatch(r"WebLab-.+-(Windows|Mac|macOS)\.zip", file["name"], re.I)
+                      if file["state"] == "uploaded" and match:
+                          platform = "windows" if match[1].lower() == "windows" else "macos"
+                          counts[file["id"]] = (platform, file["download_count"])
+          if not counts or any(type(n) is not int or n < 0 for _, n in counts.values()):
               raise ValueError("No valid WebLab packages")
-          data = {"total": sum(counts.values()), "at": int(time.time() * 1000)}
+          data = {"windows": 0, "macos": 0}
+          for platform, n in counts.values():
+              data[platform] += n
+          data.update(total=data["windows"] + data["macos"], at=int(time.time() * 1000))
           print(data)
           (tmp / "updated.json").write_text(json.dumps(data) + "\n")
           PY
@@ -50,7 +55,7 @@ jobs:
           if [[ -n "$(git ls-remote --heads origin refs/heads/download-stats)" ]]; then
             git fetch --depth=1 origin refs/heads/download-stats
             git checkout -q -B download-stats FETCH_HEAD
-            if [[ -f downloads.json ]] && jq -e --slurp '.[0].total == .[1].total and (.[1].at - .[0].at < 86400000)' downloads.json "$RUNNER_TEMP/updated.json" >/dev/null; then
+            if [[ -f downloads.json ]] && jq -e --slurp '.[0].windows == .[1].windows and .[0].macos == .[1].macos and (.[1].at - .[0].at < 86400000)' downloads.json "$RUNNER_TEMP/updated.json" >/dev/null; then
               echo "Count unchanged, snapshot less than 24h old."
               exit 0
             fi
