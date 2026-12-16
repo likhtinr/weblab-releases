@@ -368,9 +368,42 @@ article .pill:hover,.screen:hover .circle{background:var(--cream);color:var(--in
 }
 @media(max-height:520px){#analytics-choice{position:relative;bottom:auto;margin:12px auto;width:92vw;max-width:660px}.choosing-analytics .intro{padding-bottom:20px}}
 </style>
+  <style>.download-total{display:flex;align-items:center;gap:8px;font:480 clamp(14px,1vw,18px)/1.4 inter,Arial,sans-serif;letter-spacing:-.02em;width:fit-content;white-space:nowrap;cursor:default}
+.download-total svg{width:1.28em;height:1.28em;stroke-width:1.9}
+.download-total b{font:740 1.16em/1.2 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.download-total small{font-size:.9em;opacity:.81;letter-spacing:-.015em}
+.copy .download-total{margin:clamp(14px,1.22vw,22px) 0 0 .14vw;color:#d4d0c9}
+.copy .download-total svg{color:var(--orange)}
+.copy .download-total b{color:var(--cream)}
+.release .version-total{display:flex;align-items:center;gap:20px;margin-right:auto}
+.release .version-total .mono{margin:0;white-space:nowrap}
+.release .download-total{border-left:1px solid #19130f55;padding-left:20px}
+@media(max-width:1100px){
+  .release{flex-wrap:wrap;row-gap:16px}
+  .release .version-total{gap:12px}
+  .release .download-total{padding-left:12px}
+}
+@media(min-width:731px) and (max-width:900px){
+  .copy .download-total{font-size:13px;margin-top:12px}
+  .release .version-total{flex-basis:100%}
+}
+@media(max-width:730px){
+  .download-total{gap:6px;font-size:13px}
+  .copy .download-total{margin:13px 0 0}
+  .release .version-total{width:100%;margin:0;justify-content:space-between;flex-wrap:wrap}
+  .release .version-total .mono{width:auto}
+  .release .download-total{padding:0;border-left:none}
+}
+@media(min-width:731px) and (max-height:800px){
+  .copy p{margin-block:20px 24px}
+  .copy .download-total{margin-top:12px}
+}
+@media(max-width:380px){.release .version-total{gap:9px}.release .version-total .mono,.download-total{font-size:12px}}
+</style>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
   <symbol id="star" viewBox="0 0 40 40"><path fill="none" stroke="currentColor" stroke-width="7.4" d="M20 0v40M0 20h40M5.858 5.858l28.284 28.284m0-28.284L5.858 34.142"/></symbol>
   <symbol id="upRight" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -406,6 +439,7 @@ article .pill:hover,.screen:hover .circle{background:var(--cream);color:var(--in
           <a class="pill hot win" data-download-goal="download_windows" href="https://github.com/likhtinr/weblab-releases/releases/download/v3.1/WebLab-3.1-Windows.zip" aria-label="Скачать WebLab 3.1 для Windows, ZIP, 68 МБ"><svg aria-hidden="true"><use href="#windows"/></svg><span><b>Скачать </b>для Windows</span><svg aria-hidden="true"><use href="#down"/></svg></a>
           <a class="pill apple" data-download-goal="download_macos" href="https://github.com/likhtinr/weblab-releases/releases/download/v3.1/WebLab-3.1-Mac.zip" aria-label="Скачать WebLab 3.1 для macOS, ZIP, 131 МБ"><svg aria-hidden="true"><use href="#mac"/></svg><span><b>Скачать </b>для macOS</span><svg aria-hidden="true"><use href="#down"/></svg></a>
         </div>
+        <span class="download-total" data-asof="2026-12-16T18:01:38Z" role="status" aria-atomic="true"><svg aria-hidden="true"><use href="#download"/></svg>Всего скачиваний <b>4</b> <small>· на 16.12.26</small></span>
       </div>
       <div class="visual" aria-hidden="true">
         <div class="sky"></div><div class="stars"></div>
@@ -500,7 +534,12 @@ article .pill:hover,.screen:hover .circle{background:var(--cream);color:var(--in
           <p class="note">Автор проверил сборку на Mac. Приложение не подписано сертификатом Apple Developer ID и не проходило нотариальную проверку. Если macOS блокирует запуск, не отключайте защиту.</p>
         </article>
       </div>
-      <div class="release"><span class="mono">WebLab 3.1</span><a class="textlink" href="https://github.com/likhtinr/weblab-releases/releases/latest" target="_blank" rel="noopener">Релиз на GitHub <svg aria-hidden="true"><use href="#upRight"/></svg></a><a class="textlink" href="https://github.com/likhtinr/weblab-releases/blob/main/SHA256SUMS.txt" target="_blank" rel="noopener">Проверить SHA-256 <svg aria-hidden="true"><use href="#upRight"/></svg></a></div>
+      <div class="release">
+        <div class="version-total"><span class="mono">WebLab 3.1</span>
+          <span class="download-total" data-asof="2026-12-16T18:01:38Z"><svg aria-hidden="true"><use href="#download"/></svg>Всего скачиваний <b>4</b> <small>· на 16.12.26</small></span>
+        </div>
+        <a class="textlink" href="https://github.com/likhtinr/weblab-releases/releases/latest" target="_blank" rel="noopener">Релиз на GitHub <svg aria-hidden="true"><use href="#upRight"/></svg></a><a class="textlink" href="https://github.com/likhtinr/weblab-releases/blob/main/SHA256SUMS.txt" target="_blank" rel="noopener">Проверить SHA-256 <svg aria-hidden="true"><use href="#upRight"/></svg></a>
+      </div>
     </div>
   </section>
   <section id="faq" class="paper section">
@@ -691,6 +730,108 @@ $$('dialog').forEach(d=>{
 });
 document.fonts.ready.then(scrollState);
 scrollState();
+</script>
+<script>// One public, credential-free request for both placements of the same count.
+(() => {
+  'use strict';
+  const views = document.querySelectorAll('.download-total');
+  if (!views.length) return;
+  const ownerRepo = 'likhtinr/weblab-releases';
+  const endpoint = 'https://api.github.com/repos/' + ownerRepo + '/releases';
+  const backup = 'https://raw.githubusercontent.com/' + ownerRepo + '/download-stats/downloads.json';
+  const interval = 5 * 60 * 1000;
+  const cacheKey = 'weblab.downloads.v1';
+  const number = new Intl.NumberFormat('ru-RU');
+  const date = new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'2-digit',year:'2-digit',timeZone:'Europe/Moscow'});
+  const stamp = new Intl.DateTimeFormat('ru-RU',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Moscow'});
+  let latest = {total:Number(views[0].querySelector('b').textContent),at:Date.parse(views[0].dataset.asof)};
+  let pending = false, retryApiAt = 0, next = 0;
+  function remember(row) {
+    if (row && Number.isSafeInteger(row.total) && row.total >= 0 &&
+        Number.isSafeInteger(row.at) && row.at <= Date.now() + 60000 && row.at > latest.at) latest = row;
+  }
+  function draw() {
+    const old = Date.now() - latest.at >= interval;
+    for (const el of views) {
+      const count = el.querySelector('b'), time = el.querySelector('small');
+      const value = number.format(latest.total);
+      if (count.textContent !== value) count.textContent = value;
+      const label = old ? '· на ' + date.format(latest.at) : '';
+      if (time.textContent !== label) time.textContent = label;
+      time.hidden = !old;
+      el.title = 'Windows и macOS, все версии · GitHub · ' + stamp.format(latest.at) + ' МСК';
+    }
+  }
+  function load() {
+    try {
+      const cache = JSON.parse(localStorage.getItem(cacheKey));
+      remember(cache);
+      if (cache && Number.isFinite(cache.retryApiAt)) retryApiAt = Math.max(retryApiAt, cache.retryApiAt);
+    } catch {}
+  }
+  async function get(url, api) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6500);
+    try {
+      const res = await fetch(url, {signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-cache'});
+      if (!res.ok) {
+        if (api && (res.status === 403 || res.status === 429)) {
+          const reset = Number(res.headers.get('x-ratelimit-reset')) * 1000;
+          const wait = Number(res.headers.get('retry-after')) * 1000;
+          retryApiAt = Math.max(Date.now() + interval,reset || 0,Date.now() + (wait || 0));
+        }
+        throw Error('HTTP ' + res.status);
+      }
+      return await res.json();
+    } finally { clearTimeout(timer); }
+  }
+  async function fromGitHub() {
+    let total = 0, seen = new Set();
+    for (let page=1; ; page++) {
+      const releases = await get(endpoint + '?per_page=100&page=' + page, true);
+      if (!Array.isArray(releases)) throw Error('Invalid release list');
+      for (const release of releases) {
+        if (release.draft || !release.published_at) continue;
+        for (const asset of release.assets) {
+          if (asset.state !== 'uploaded' || !/^WebLab-.+-(Windows|Mac|macOS)\.zip$/i.test(asset.name)) continue;
+          if (!Number.isSafeInteger(asset.download_count) || asset.download_count < 0 || !asset.id) throw Error('Invalid asset');
+          if (seen.has(asset.id)) continue;
+          seen.add(asset.id);
+          total += asset.download_count;
+        }
+      }
+      if (releases.length < 100) break;
+    }
+    if (!seen.size) throw Error('No WebLab packages');
+    retryApiAt = 0;
+    return {total,at:Date.now()};
+  }
+  async function update() {
+    if (document.hidden || pending) return;
+    load();
+    draw();
+    if (Date.now() < next || Date.now() - latest.at < interval) return;
+    pending = true;
+    try {
+      if (Date.now() < retryApiAt) throw Error('Waiting for rate limit reset');
+      remember(await fromGitHub());
+    } catch {
+      try { remember(await get(backup, false)); } catch {}
+    } finally {
+      next = Date.now() + interval;
+      pending = false;
+      try { localStorage.setItem(cacheKey,JSON.stringify({total:latest.total,at:latest.at,retryApiAt})); } catch {}
+      draw();
+    }
+  }
+  load();
+  draw();
+  if (location.origin !== 'https://likhtinr.github.io' || !location.pathname.startsWith('/weblab-releases/')) return;
+  update();
+  document.addEventListener('visibilitychange',update);
+  window.addEventListener('online',()=>{next=0;update()});
+  setInterval(update,60000);
+})();
 </script>
 </body>
 </html>
