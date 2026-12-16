@@ -1,7 +1,7 @@
 name: WebLab download count
 on:
   schedule:
-    - cron: '23 * * * *'
+    - cron: '3-58/5 * * * *'
   workflow_dispatch:
   release:
     types: [published]
