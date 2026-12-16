@@ -472,11 +472,11 @@ article .download-count{background:var(--ink);color:var(--cream);border-color:va
         <div class="buttons">
           <div class="download-pair">
             <a class="pill hot win" data-download-goal="download_windows" href="https://github.com/likhtinr/weblab-releases/releases/download/v3.1/WebLab-3.1-Windows.zip" aria-label="Скачать WebLab 3.1 для Windows, ZIP, 68 МБ"><svg aria-hidden="true"><use href="#windows"/></svg><span><b>Скачать </b>для Windows</span><svg aria-hidden="true"><use href="#down"/></svg></a>
-            <span class="download-count" data-platform="windows" data-asof="2026-12-16T19:04:45Z" role="img" aria-label="Скачиваний для Windows — 3" title="Скачиваний для Windows — 3">3</span>
+            <span class="download-count" data-platform="windows" data-asof="2026-12-16T19:34:50Z" role="img" aria-label="Скачиваний для Windows — 5" title="Скачиваний для Windows — 5">5</span>
           </div>
           <div class="download-pair">
             <a class="pill apple" data-download-goal="download_macos" href="https://github.com/likhtinr/weblab-releases/releases/download/v3.1/WebLab-3.1-Mac.zip" aria-label="Скачать WebLab 3.1 для macOS, ZIP, 131 МБ"><svg aria-hidden="true"><use href="#mac"/></svg><span><b>Скачать </b>для macOS</span><svg aria-hidden="true"><use href="#down"/></svg></a>
-            <span class="download-count" data-platform="macos" data-asof="2026-12-16T19:04:45Z" role="img" aria-label="Скачиваний для macOS — 3" title="Скачиваний для macOS — 3">3</span>
+            <span class="download-count" data-platform="macos" data-asof="2026-12-16T19:34:50Z" role="img" aria-label="Скачиваний для macOS — 3" title="Скачиваний для macOS — 3">3</span>
           </div>
         </div>
       </div>
@@ -564,7 +564,7 @@ article .download-count{background:var(--ink);color:var(--cream);border-color:va
         <article>
           <div class="download-pair">
             <a class="pill win" data-download-goal="download_windows" href="https://github.com/likhtinr/weblab-releases/releases/download/v3.1/WebLab-3.1-Windows.zip"><svg aria-hidden="true"><use href="#windows"/></svg>Скачать для Windows<svg aria-hidden="true"><use href="#down"/></svg></a>
-            <span class="download-count" data-platform="windows" data-asof="2026-12-16T19:04:45Z" role="img" aria-label="Скачиваний для Windows — 3" title="Скачиваний для Windows — 3">3</span>
+            <span class="download-count" data-platform="windows" data-asof="2026-12-16T19:34:50Z" role="img" aria-label="Скачиваний для Windows — 5" title="Скачиваний для Windows — 5">5</span>
           </div>
           <h3 class="mono">Windows 10 / 11 <span>·</span> ZIP, 68 МБ</h3>
           <p>Распакуйте архив целиком и запустите <code>WebLab.exe</code>. Оставьте папку <code>library</code> рядом с приложением. В&nbsp;ней лежат 34&nbsp;дополнительных шрифта.</p>
@@ -572,7 +572,7 @@ article .download-count{background:var(--ink);color:var(--cream);border-color:va
         <article>
           <div class="download-pair">
             <a class="pill apple" data-download-goal="download_macos" href="https://github.com/likhtinr/weblab-releases/releases/download/v3.1/WebLab-3.1-Mac.zip"><svg aria-hidden="true"><use href="#mac"/></svg>Скачать для macOS<svg aria-hidden="true"><use href="#down"/></svg></a>
-            <span class="download-count" data-platform="macos" data-asof="2026-12-16T19:04:45Z" role="img" aria-label="Скачиваний для macOS — 3" title="Скачиваний для macOS — 3">3</span>
+            <span class="download-count" data-platform="macos" data-asof="2026-12-16T19:34:50Z" role="img" aria-label="Скачиваний для macOS — 3" title="Скачиваний для macOS — 3">3</span>
           </div>
           <h3 class="mono">macOS 13+ <span>·</span> Apple Silicon и Intel <span>·</span> ZIP,&nbsp;131&nbsp;МБ</h3>
           <p>Распакуйте архив в Finder и откройте <code>WebLab.app</code>. Для установки в «Программы» и подключения к Codex и Claude Code есть <code>Install-WebLab.command</code>.</p>
@@ -782,14 +782,14 @@ scrollState();
   const ownerRepo = 'likhtinr/weblab-releases';
   const endpoint = 'https://api.github.com/repos/' + ownerRepo + '/releases';
   const backup = 'https://raw.githubusercontent.com/' + ownerRepo + '/download-stats/downloads.json';
-  const interval = 5 * 60 * 1000;
-  const cacheKey = 'weblab.downloads.v2';
+  const interval = 60_000;
+  const cacheKey = 'weblab.downloads.v3';
   const number = new Intl.NumberFormat('ru-RU');
   const labels = {windows:'Windows',macos:'macOS'};
   const stamp = new Intl.DateTimeFormat('ru-RU',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Moscow'});
   let latest = {at:Date.parse(views[0].dataset.asof)};
   for (const el of views) latest[el.dataset.platform] = Number(el.textContent);
-  let pending = false, retryApiAt = 0, next = 0;
+  let pending = false, retryApiAt = 0, next = 0, timer;
   function remember(row) {
     if (row && Number.isSafeInteger(row.windows) && row.windows >= 0 &&
         Number.isSafeInteger(row.macos) && row.macos >= 0 &&
@@ -808,13 +808,15 @@ scrollState();
       el.dataset.size = String(Math.min(value.length,5));
       const label = 'Скачиваний для ' + labels[os] + ' — ' + number.format(n);
       el.setAttribute('aria-label', label);
-      el.title = label + ' · GitHub · ' + stamp.format(latest.at) + ' МСК';
+      const source = latest.live ? 'GitHub API' : 'GitHub, сохранённые данные';
+      el.title = label + ' · ' + source + ' · ' + stamp.format(latest.at) + ' МСК';
     }
   }
   function load() {
     try {
       const cache = JSON.parse(localStorage.getItem(cacheKey));
       remember(cache);
+      if (Number.isFinite(cache?.next) && cache.next <= Date.now() + interval) next = Math.max(next,cache.next);
       if (cache && Number.isFinite(cache.retryApiAt)) retryApiAt = Math.max(retryApiAt, cache.retryApiAt);
     } catch {}
   }
@@ -822,12 +824,12 @@ scrollState();
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 6500);
     try {
-      const res = await fetch(url, {signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-cache'});
+      const res = await fetch(url, {signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});
       if (!res.ok) {
         if (api && (res.status === 403 || res.status === 429)) {
           const reset = Number(res.headers.get('x-ratelimit-reset')) * 1000;
           const wait = Number(res.headers.get('retry-after')) * 1000;
-          retryApiAt = Math.max(Date.now() + interval,reset || 0,Date.now() + (wait || 0));
+          retryApiAt = Math.max(next,reset || 0,Date.now() + (wait || 0));
         }
         throw Error('HTTP ' + res.status);
       }
@@ -855,24 +857,37 @@ scrollState();
     }
     if (!seen.size) throw Error('No WebLab packages');
     retryApiAt = 0;
-    return {...counts,at:Date.now()};
+    return {...counts,at:Date.now(),live:true};
   }
-  async function update() {
-    if (document.hidden || pending) return;
+  async function refresh() {
     load();
     draw();
-    if (Date.now() < next || Date.now() - latest.at < interval) return;
-    pending = true;
+    const start = Date.now();
+    if (document.hidden || start < next) return;
+    // Measure the minute from request start. Latency must not skip the next tick.
+    next = start + interval;
     try {
-      if (Date.now() < retryApiAt) throw Error('Waiting for rate limit reset');
+      if (start < retryApiAt) throw Error('Waiting for rate limit reset');
       remember(await fromGitHub());
     } catch {
-      try { remember(await get(backup, false)); } catch {}
+      // Avoid reusing a stale five-minute CDN entry for the snapshot.
+      try { remember(await get(backup + '?minute=' + Math.floor(start / interval), false)); } catch {}
+    }
+    try { localStorage.setItem(cacheKey,JSON.stringify({...latest,next,retryApiAt})); } catch {}
+    draw();
+  }
+  async function update() {
+    clearTimeout(timer);
+    if (document.hidden || pending) return;
+    pending = true;
+    try {
+      // A second tab shares the first tab's result instead of spending another API request.
+      const locks = window.navigator?.locks;
+      if (locks) await locks.request(cacheKey,refresh).catch(refresh);
+      else await refresh();
     } finally {
-      next = Date.now() + interval;
       pending = false;
-      try { localStorage.setItem(cacheKey,JSON.stringify({windows:latest.windows,macos:latest.macos,at:latest.at,retryApiAt})); } catch {}
-      draw();
+      if (!document.hidden) timer = setTimeout(update,Math.max(0,next - Date.now()));
     }
   }
   load();
@@ -880,8 +895,9 @@ scrollState();
   if (location.origin !== 'https://likhtinr.github.io' || !location.pathname.startsWith('/weblab-releases/')) return;
   update();
   document.addEventListener('visibilitychange',update);
-  window.addEventListener('online',()=>{next=0;update()});
-  setInterval(update,60000);
+  window.addEventListener('online',update);
+  window.addEventListener('pageshow',update);
+  window.addEventListener('storage',e=>{ if (e.key === cacheKey) { load(); draw(); } });
 })();
 </script>
 </body>
