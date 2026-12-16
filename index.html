@@ -76,8 +76,10 @@
     yes.addEventListener('click', () => save('yes'));
     no.addEventListener('click', () => save('no'));
     show(choice !== 'yes' && choice !== 'no');
+    // The Yandex installation checker mounts its panel on document.body.
+    // On a repeat visit, a cached tag can load before our large inline fonts.
+    if (choice === 'yes') start();
   });
-  start();
 })();
 </script>
   <title>WebLab — 422 шрифта с кириллицей для Windows и macOS</title>
